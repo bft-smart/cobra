@@ -25,6 +25,7 @@ import confidential.encrypted.EncryptedVerifiableShare;
 import confidential.facade.server.ConfidentialReplicaContext;
 import confidential.facade.server.ConfidentialReplicaContextListener;
 import confidential.facade.server.ConfidentialSingleExecutable;
+import confidential.facade.server.ExtraConfidentialStateProvider;
 import confidential.interServersCommunication.InterServersCommunication;
 import confidential.polynomial.DistributedPolynomial;
 import confidential.polynomial.ProposalSetMessage;
@@ -65,6 +66,7 @@ public final class ConfidentialRecoverable implements SingleExecutable, Recovera
 	private final boolean useTLSEncryption;
 	private final ConfidentialSingleExecutable confidentialExecutor;
 	private final ConfidentialReplicaContextListener contextListener;
+	private ExtraConfidentialStateProvider extraConfidentialStateProvider;
 	private DistributedPolynomial distributedPolynomial;
 	private final boolean isCombinePrivateAndCommonData;
 	// Not the best solution. Requests failed during consensus, will not be removed from this map
@@ -73,14 +75,16 @@ public final class ConfidentialRecoverable implements SingleExecutable, Recovera
 	private IResponseSender responseSender;
 
 	public ConfidentialRecoverable(int processId, ConfidentialSingleExecutable confidentialExecutor) {
-		this(processId, confidentialExecutor, null);
+		this(processId, confidentialExecutor, null, null);
 	}
 
 	public ConfidentialRecoverable(int processId, ConfidentialSingleExecutable confidentialExecutor,
-								   ConfidentialReplicaContextListener contextListener) {
+								   ConfidentialReplicaContextListener contextListener,
+								   ExtraConfidentialStateProvider extraConfidentialStateProvider) {
 		this.processId = processId;
 		this.confidentialExecutor = confidentialExecutor;
 		this.contextListener = contextListener;
+		this.extraConfidentialStateProvider = extraConfidentialStateProvider;
 		this.logLock = new ReentrantLock();
 		this.commands = new ArrayList<>();
 		this.msgContexts = new ArrayList<>();
