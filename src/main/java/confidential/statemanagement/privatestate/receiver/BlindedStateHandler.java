@@ -24,7 +24,8 @@ import java.util.concurrent.locks.ReentrantLock;
 
 public abstract class BlindedStateHandler extends Thread {
     protected final Logger logger = LoggerFactory.getLogger("state_transfer");
-    protected final BigInteger shareholderId;
+	private final Logger measurementLogger = LoggerFactory.getLogger("measurement");
+	protected final BigInteger shareholderId;
     protected final BigInteger field;
     private final StateReceivedListener stateReceivedListener;
     protected final AtomicInteger corruptedServers;
@@ -178,7 +179,9 @@ public abstract class BlindedStateHandler extends Thread {
                     long endTime = System.nanoTime();
                     double totalTime = (endTime - startTime) / 1_000_000.0;
                     logger.info("Took {} ms to reconstruct shares [{} shares]", totalTime, reconstructedShares.size());
-                    stateReceivedListener.onStateReceived(correctCommonState, reconstructedShares);
+					measurementLogger.info("M-shares_reconstructed: {}", reconstructedShares.size());
+                    measurementLogger.info("M-shares_reconstruction: {}", endTime - startTime);
+					stateReceivedListener.onStateReceived(correctCommonState, reconstructedShares);
                     break;
                 } else {
                     logger.debug("correctBlindedSharesSize={}", correctBlindedSharesSize);

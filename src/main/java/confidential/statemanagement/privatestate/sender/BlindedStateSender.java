@@ -17,7 +17,8 @@ import java.util.concurrent.locks.ReentrantLock;
 
 public abstract class BlindedStateSender extends Thread {
     protected final Logger logger = LoggerFactory.getLogger("state_transfer");
-    private final ServerViewController svController;
+	private final Logger measurementLogger = LoggerFactory.getLogger("measurement");
+	private final ServerViewController svController;
     private final int pid;
     private final byte[] commonState;
     private final LinkedList<Share> shares;
@@ -124,7 +125,7 @@ public abstract class BlindedStateSender extends Thread {
                 return;
             }
             logger.info("Took {} ms to compute blinded shares [{} shares]", total, blindedShares.getShare().length);
-
+			measurementLogger.info("M-blinded_shares_computation: {}", totalElapsed);
             for (BlindedDataSender stateSender : stateSenders) {
                 stateSender.setBlindedShares(blindedShares);
             }

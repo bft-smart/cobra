@@ -28,6 +28,7 @@ import java.util.Set;
  */
 public class COBRAStateCombiner extends Thread {
 	private final Logger logger = LoggerFactory.getLogger("state_transfer");
+	private final Logger measurementLogger = LoggerFactory.getLogger("measurement");
 	private final int pid;
 	private final byte[] commonState;
 	private final LinkedList<VerifiableShare> shares;
@@ -54,6 +55,7 @@ public class COBRAStateCombiner extends Thread {
 			}
 			double totalTime = (endTime - startTime) / 1_000_000.0;
 			logger.info("Took {} ms to combine states", totalTime);
+			measurementLogger.info("M-combine_states: {}", endTime - startTime);
 			reconstructionListener.onReconstructionCompleted(reconstructedState);
 		} catch (IOException | ClassNotFoundException e) {
 			logger.error("Failed to combine states.", e);

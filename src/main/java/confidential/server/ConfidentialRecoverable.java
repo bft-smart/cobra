@@ -79,6 +79,11 @@ public final class ConfidentialRecoverable implements SingleExecutable, Recovera
 	}
 
 	public ConfidentialRecoverable(int processId, ConfidentialSingleExecutable confidentialExecutor,
+								   ConfidentialReplicaContextListener contextListener) {
+		this(processId, confidentialExecutor, contextListener, null);
+	}
+
+	public ConfidentialRecoverable(int processId, ConfidentialSingleExecutable confidentialExecutor,
 								   ConfidentialReplicaContextListener contextListener,
 								   ExtraConfidentialStateProvider extraConfidentialStateProvider) {
 		this.processId = processId;

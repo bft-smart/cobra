@@ -13,7 +13,8 @@ import java.util.concurrent.locks.ReentrantLock;
 
 public class DistributedPolynomialManager implements PolynomialCreationListener {
     private final Logger logger = LoggerFactory.getLogger("polynomial_generation");
-    private int internalSequenceNumber;
+	private final Logger measurementLogger = LoggerFactory.getLogger("measurement");
+	private int internalSequenceNumber;
     private final DistributedPolynomial distributedPolynomial;
     private final ResharingPolynomialListener resharingListener;
     private final RecoveryPolynomialListener recoveryListener;
@@ -229,6 +230,8 @@ public class DistributedPolynomialManager implements PolynomialCreationListener 
                 resharingListener.onResharingPolynomialsFailure(polynomialContext);
             } else {
                 double delta = polynomialContext.getTime() / 1_000_000.0;
+				measurementLogger.info("M-resharing_polynomials: {}", polynomialContext.getNPolynomials());
+				measurementLogger.info("M-resharing_polynomials_duration: {}", polynomialContext.getTime());
                 logger.info("Took {} ms to create {} polynomial(s) for resharing", delta, polynomialContext.getNPolynomials());
                 resharingListener.onResharingPolynomialsCreation(polynomialContext);
             }
@@ -257,6 +260,8 @@ public class DistributedPolynomialManager implements PolynomialCreationListener 
                 recoveryListener.onRecoveryPolynomialsFailure(polynomialContext);
             } else {
                 double delta = polynomialContext.getTime() / 1_000_000.0;
+				measurementLogger.info("M-recovery_polynomials: {}", polynomialContext.getNPolynomials());
+				measurementLogger.info("M-recovery_polynomials_duration: {}", polynomialContext.getTime());
                 logger.info("Took {} ms to create {} polynomial(s) for recovery", delta,
                         polynomialContext.getNPolynomials());
                 recoveryListener.onRecoveryPolynomialsCreation(polynomialContext);

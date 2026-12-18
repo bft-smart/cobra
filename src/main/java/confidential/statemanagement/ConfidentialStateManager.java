@@ -44,7 +44,8 @@ public class ConfidentialStateManager extends StateManager implements Reconstruc
     private final int SERVER_RESHARING_STATE_LISTENING_PORT;
     private final int SERVER_RECOVERY_STATE_LISTENING_PORT;
     private final Logger logger = LoggerFactory.getLogger("confidential");
-    private final static long INIT_TIMEOUT = 60 * 60 * 1000;
+	private final Logger measurementLogger = LoggerFactory.getLogger("measurement");
+	private final static long INIT_TIMEOUT = 60 * 60 * 1000;
     private DistributedPolynomialManager distributedPolynomialManager;
     private ServerConfidentialityScheme confidentialityScheme;
     private Timer stateTimer;
@@ -760,6 +761,7 @@ public class ConfidentialStateManager extends StateManager implements Reconstruc
         long endTime = System.nanoTime();
         double totalTime = (endTime - renewalStartTime) / 1_000_000.0;
         logger.info("Total renewal time: {} ms", totalTime);
+		measurementLogger.info("M-renewal_time: {}", endTime - renewalStartTime);
         dt.resumeDecisionDelivery();
         isRefreshing = false;
         resharingStateHandler.interrupt();

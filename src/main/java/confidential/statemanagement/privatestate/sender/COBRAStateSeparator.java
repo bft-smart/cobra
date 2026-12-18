@@ -27,6 +27,7 @@ import java.util.List;
  */
 public class COBRAStateSeparator extends Thread {
 	private final Logger logger = LoggerFactory.getLogger("state_transfer");
+	private final Logger measurementLogger = LoggerFactory.getLogger("measurement");
 	private final DefaultApplicationState applicationState;
 	private final StateSeparationListener separationListener;
 
@@ -48,6 +49,7 @@ public class COBRAStateSeparator extends Thread {
 		}
 		double elapsed = (t2 - t1) / 1_000_000.0;
 		logger.info("Took {} ms to separate state", elapsed);
+		measurementLogger.info("M-state_separation: {}", t2 - t1);
 		separationListener.onSeparation(separatedState.getCommonState(), separatedState.getShares(), separatedState.getCommitments());
 	}
 
